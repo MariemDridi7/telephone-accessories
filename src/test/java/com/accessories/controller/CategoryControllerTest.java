@@ -81,7 +81,7 @@ class CategoryControllerTest {
     void updateCategory() throws Exception {
         Category updatedCategory = createTestCategory(1L);
         updatedCategory.setName("Updated Category");
-        when(categoryService.updateCategory(1L, any(Category.class))).thenReturn(updatedCategory);
+        when(categoryService.updateCategory(eq(1L), any(Category.class))).thenReturn(updatedCategory);
 
         mockMvc.perform(put("/api/categories/1")
                         .contentType(MediaType.APPLICATION_JSON)

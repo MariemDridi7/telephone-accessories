@@ -81,7 +81,7 @@ class BrandControllerTest {
     void updateBrand() throws Exception {
         Brand updatedBrand = createTestBrand(1L);
         updatedBrand.setName("Updated Brand");
-        when(brandService.updateBrand(1L, any(Brand.class))).thenReturn(updatedBrand);
+        when(brandService.updateBrand(eq(1L), any(Brand.class))).thenReturn(updatedBrand);
 
         mockMvc.perform(put("/api/brands/1")
                         .contentType(MediaType.APPLICATION_JSON)

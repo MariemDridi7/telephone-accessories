@@ -15,6 +15,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -83,7 +84,7 @@ class AccessoryControllerTest {
     void updateAccessory() throws Exception {
         Accessory updatedAccessory = createTestAccessory(1L);
         updatedAccessory.setName("Updated Name");
-        when(accessoryService.updateAccessory(1L, any(Accessory.class))).thenReturn(updatedAccessory);
+        when(accessoryService.updateAccessory(eq(1L), any(Accessory.class))).thenReturn(updatedAccessory);
 
         mockMvc.perform(put("/api/accessories/1")
                         .contentType(MediaType.APPLICATION_JSON)

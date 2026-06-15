@@ -57,27 +57,79 @@ export default function Home() {
           }}
         />
         
-        {loading ? (
-          <p>Chargement...</p>
-        ) : filteredProducts.length === 0 ? (
-          <p>Aucun produit trouvé</p>
+{loading ? (
+  <p>Chargement...</p>
+) : filteredProducts.length === 0 ? (
+  <p>Aucun produit trouvé</p>
+) : (
+  <div style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+    gap: '1.5rem'
+  }}>
+    {filteredProducts.map((product) => (
+      <div key={product.id} style={{ 
+        border: '1px solid #e5e7eb', 
+        borderRadius: '12px', 
+        padding: '1rem',
+        transition: 'transform 0.2s, box-shadow 0.2s',
+        cursor: 'pointer',
+        backgroundColor: 'white'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = 'translateY(-4px)';
+        e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0,0,0,0.1)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = 'translateY(0)';
+        e.currentTarget.style.boxShadow = 'none';
+      }}>
+        
+        {/* Image */}
+        {product.imageUrl ? (
+          <img 
+            src={product.imageUrl} 
+            alt={product.name}
+            style={{ 
+              width: '100%', 
+              height: '180px', 
+              objectFit: 'contain',
+              marginBottom: '1rem',
+              borderRadius: '8px',
+              backgroundColor: '#f9fafb'
+            }}
+          />
         ) : (
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            gap: '1rem'
+          <div style={{ 
+            width: '100%', 
+            height: '180px', 
+            backgroundColor: '#f3f4f6',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: '1rem',
+            borderRadius: '8px',
+            fontSize: '2rem'
           }}>
-            {filteredProducts.map((product) => (
-              <div key={product.id} style={{ border: '1px solid #e5e7eb', borderRadius: '8px', padding: '1rem' }}>
-                <h3>{product.name}</h3>
-                <p>{product.type}</p>
-                {/* Prix changé de € à DT */}
-                <p style={{ color: '#ec4899', fontWeight: 'bold' }}>{product.price} DT</p>
-                <p>Stock: {product.stock}</p>
-              </div>
-            ))}
+            📱
           </div>
         )}
+        
+        {/* Info produit */}
+        <h3 style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '0.5rem' }}>{product.name}</h3>
+        <p style={{ color: '#6b7280', fontSize: '0.85rem', marginBottom: '0.5rem' }}>{product.type}</p>
+        <p style={{ color: '#ec4899', fontWeight: 'bold', fontSize: '1.2rem' }}>{product.price} DT</p>
+        <p style={{ 
+          fontSize: '0.8rem', 
+          color: product.stock > 10 ? '#10b981' : (product.stock > 0 ? '#f59e0b' : '#ef4444'),
+          marginTop: '0.5rem'
+        }}>
+          {product.stock > 0 ? `📦 Stock: ${product.stock}` : '❌ Rupture de stock'}
+        </p>
+      </div>
+    ))}
+  </div>
+)}
       </main>
 
       <footer style={{ backgroundColor: '#1f2937', color: 'white', padding: '1rem', textAlign: 'center', marginTop: '2rem' }}>
